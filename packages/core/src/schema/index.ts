@@ -1,0 +1,1 @@
+export { parseApiData } from "./parse";

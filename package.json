@@ -1,0 +1,16 @@
+{
+  "name": "tl-template-fe",
+  "private": true,
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.8",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.3"
+  }
+}

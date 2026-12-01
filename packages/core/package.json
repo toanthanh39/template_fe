@@ -1,0 +1,37 @@
+{
+  "name": "@repo/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./http": "./src/http/index.ts",
+    "./query": "./src/query/index.ts",
+    "./auth": "./src/auth/index.ts",
+    "./error": "./src/error/index.ts",
+    "./seo": "./src/seo/index.ts",
+    "./env": "./src/env/index.ts",
+    "./store": "./src/store/index.ts",
+    "./schema": "./src/schema/index.ts"
+  },
+  "peerDependencies": {
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "catalog:",
+    "next-auth": "5.0.0-beta.30",
+    "zod": "catalog:",
+    "zustand": "catalog:"
+  },
+  "devDependencies": {
+    "@tanstack/react-query-devtools": "catalog:",
+    "@types/react": "^19.2.2",
+    "typescript": "catalog:"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "echo skip"
+  }
+}
