@@ -24,6 +24,12 @@ Từ repo hiện tại (đã soạn):
 | `docs/THEMING.md` | Đổi theme |
 | `.cursor/skills/fe-add-feature/SKILL.md` | Agent tạo feature đúng slice |
 | `.cursor/skills/fe-ui-tokens/SKILL.md` | Agent không hardcode hex |
+| `.cursor/skills/fe-web-performance/SKILL.md` | FCP/LCP/SEO/hydration/slider first-frame |
+| `.cursor/skills/fe-runtime-singletons/SKILL.md` | HTTP/Query/SDK singleton, không new mỗi call |
+| `.cursor/skills/react-best-practices/` | Vendored Vercel React/Next performance rules |
+| `.cursor/rules/web-performance.mdc` | CWV + SEO khi sửa `apps/web` |
+| `.cursor/rules/hydration-ui-stability.mdc` | SSR→client không nhảy layout |
+| `.cursor/rules/runtime-singletons.mdc` | Reuse infra clients |
 
 ## Xóa khỏi template mental model
 

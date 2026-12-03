@@ -1,0 +1,22 @@
+---
+description: Reuse HTTP/Query/SDK singletons; do not new infra clients per call
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Runtime singletons
+
+- Use `getHttp()` — never `createHttp(...)` in components/features for the app API.
+- Use `getQueryClient()` / `QueryProvider` — never `new QueryClient()` per render.
+- Auth: shared `sessionAuthProvider`; resolve token **per request**, do not close over token at client construction.
+- Browser-only SDKs: `createBrowserSingleton(() => ...)` from `@repo/core/runtime`.
+- Domain DTOs/entities stay fresh; only infra clients are shared.
+- Skill: `.cursor/skills/fe-runtime-singletons`.
+
+```ts
+// ❌
+createHttp({ baseUrl, getAuth }).get("/x");
+
+// ✅
+getHttp().get("/x");
+```

@@ -1,6 +1,5 @@
 "use client";
 
-import { createHttp } from "@repo/core/http";
 import {
   Alert,
   AlertDescription,
@@ -15,7 +14,7 @@ import { signIn } from "next-auth/react";
 import { useState } from "react";
 import { z } from "zod";
 
-import { sessionAuthProvider } from "@/lib/session-auth";
+import { getOriginHttp } from "@/lib/http";
 
 type SignInCopy = {
   email: string;
@@ -61,11 +60,7 @@ export const SignInForm = ({ copy }: SignInFormProps) => {
 
   const handleCheckToken = async () => {
     setIsChecking(true);
-    const http = createHttp({
-      baseUrl: window.location.origin,
-      getAuth: sessionAuthProvider,
-    });
-    const result = await http.get<ProbeResult>("/api/debug-auth");
+    const result = await getOriginHttp().get<ProbeResult>("/api/debug-auth");
     setProbe(result);
     setIsChecking(false);
   };

@@ -12,7 +12,8 @@
     "./seo": "./src/seo/index.ts",
     "./env": "./src/env/index.ts",
     "./store": "./src/store/index.ts",
-    "./schema": "./src/schema/index.ts"
+    "./schema": "./src/schema/index.ts",
+    "./runtime": "./src/runtime/index.ts"
   },
   "peerDependencies": {
     "next": "catalog:",
@@ -28,10 +29,12 @@
   "devDependencies": {
     "@tanstack/react-query-devtools": "catalog:",
     "@types/react": "^19.2.2",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "lint": "echo skip"
   }
 }

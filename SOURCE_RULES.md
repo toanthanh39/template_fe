@@ -1,5 +1,11 @@
 # Source rules — tl-template-fe
 
+## Project contract
+
+- `apps/web/template.json` declares name, title, domain locales, and env defaults.
+- `apps/web/src/env.ts` validates runtime env with Zod. Keys must match `template.json` (`pnpm test`).
+- Package manager is pnpm. Do not add `package-lock.json`.
+
 ## Packages
 
 - `@repo/core`: HTTP (fetch), QueryProvider, HttpError, env, seo, Auth.js helpers. No domain types.
@@ -27,6 +33,17 @@
 - Credentials must check email and password. The template demo account comes from `AUTH_DEMO_EMAIL`, `AUTH_DEMO_PASSWORD`, and `AUTH_DEMO_TOKEN`.
 - `sessionAuthProvider` reads the session access token on every request and sets `Authorization`. Do not capture the token once when creating the HTTP client.
 
+## Performance / hydration
+
+- Above-the-fold content from RSC; LCP image via `next/image` with size + `priority` when needed.
+- No layout jump on session/theme: reserve skeleton size (see `AuthMenu`).
+- Sliders/carousels: first frame correct without JS; see `.cursor/skills/fe-web-performance`.
+- Prefer `getHttp()` / `getOriginHttp()`; do not `createHttp` at call sites.
+- Browser SDKs: `createBrowserSingleton` from `@repo/core/runtime`.
+- Also follow vendored `.cursor/skills/react-best-practices` (Vercel).
+
 ## Do not
 
 - axios, Preline, domain modules in core, `new QueryClient()` per render.
+- `createHttp(...)` inside components for the app API.
+- Client-only LCP / slider init that changes layout after hydrate.

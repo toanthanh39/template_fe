@@ -1,0 +1,20 @@
+---
+description: Core Web Vitals, SEO, and SSR-first rendering for apps/web
+globs: apps/web/**/*.{tsx,ts}
+alwaysApply: false
+---
+
+# Web performance (apps/web)
+
+- Prefer RSC for page data; avoid client `useEffect` fetches for above-the-fold content.
+- LCP: one prioritized `next/image` (or text) in initial HTML; set dimensions to limit CLS.
+- SEO: `generateMetadata` / `buildMetadata`; canonical via `NEXT_PUBLIC_SITE_URL`; keep `sitemap.ts` / `robots.ts`.
+- Heavy UI (`carousel`, charts, editors): `next/dynamic` + skeleton with **same** width/height as final UI.
+- Follow `.cursor/skills/fe-web-performance` and `.cursor/skills/react-best-practices`.
+
+```tsx
+// ❌ LCP only after hydrate
+useEffect(() => { void loadHero().then(setHero); }, []);
+
+// ✅ RSC / server fetch in page.tsx, pass props
+```

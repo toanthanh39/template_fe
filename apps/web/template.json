@@ -1,0 +1,48 @@
+{
+  "name": "web",
+  "title": "tl-template-fe",
+  "description": "Frontend infra template",
+  "domain": {
+    "siteName": "tl-template-fe",
+    "locales": ["en", "vi"],
+    "defaultLocale": "en",
+    "sampleFeature": "example-post"
+  },
+  "env": {
+    "NEXT_PUBLIC_SITE_URL": {
+      "description": "Public origin used for metadata, canonical URLs, and sitemap.",
+      "public": true,
+      "required": true,
+      "default": "http://localhost:3000"
+    },
+    "NEXT_PUBLIC_API_BASE_URL": {
+      "description": "API origin for getHttp(). Replace when cloning a domain.",
+      "public": true,
+      "required": true,
+      "default": "https://jsonplaceholder.typicode.com"
+    },
+    "AUTH_SECRET": {
+      "description": "Auth.js secret. Required in production.",
+      "public": false,
+      "required": false
+    },
+    "AUTH_DEMO_EMAIL": {
+      "description": "Template demo account. Remove when cloning.",
+      "public": false,
+      "required": false,
+      "default": "demo@example.com"
+    },
+    "AUTH_DEMO_PASSWORD": {
+      "description": "Template demo password. Remove when cloning.",
+      "public": false,
+      "required": false,
+      "default": "demo-password"
+    },
+    "AUTH_DEMO_TOKEN": {
+      "description": "Template demo access token. Remove when cloning.",
+      "public": false,
+      "required": false,
+      "default": "demo-access-token"
+    }
+  }
+}

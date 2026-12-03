@@ -3,8 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 import { env } from "@/env";
-import { PostService } from "@/features/example-post";
-import { PostCard } from "@/features/example-post/ui/post-card";
+import { PostCard, PostService } from "@/features/example-post";
 import { getHttp } from "@/lib/http";
 
 type PostPageProps = {

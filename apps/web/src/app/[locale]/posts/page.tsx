@@ -2,10 +2,7 @@ import { HydrationBoundary, dehydrate } from "@tanstack/react-query";
 import { getQueryClient } from "@repo/core/query";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
-import { PostService } from "@/features/example-post";
-import { examplePostKeys } from "@/features/example-post/queries/keys";
-import { PostCard } from "@/features/example-post/ui/post-card";
-import { PostForm } from "@/features/example-post/ui/post-form";
+import { examplePostKeys, PostCard, PostForm, PostService } from "@/features/example-post";
 import { getHttp } from "@/lib/http";
 
 type PostsPageProps = {

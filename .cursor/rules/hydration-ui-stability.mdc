@@ -1,0 +1,24 @@
+---
+description: Keep SSR HTML and hydrated UI layout-stable (no flicker, slider-safe)
+globs: "**/*.{tsx,jsx}"
+alwaysApply: false
+---
+
+# Hydration & first-frame UI stability
+
+- SSR markup and first client render must share structure, dimensions, and default indices.
+- Auth/theme chrome: reserved skeleton/size while resolving — no swap that shifts layout.
+- Sliders: fixed viewport + CSS positions so slide 0 is correct **without** JS; `activeIndex` defaults in props (not set in `useEffect`).
+- Do not gate initial visible content on `mounted && ...` unless a same-size placeholder is shown.
+- `suppressHydrationWarning` only on known theme/locale nodes (`<html>`), not as a blanket fix.
+- Details: `.cursor/skills/fe-web-performance`.
+
+```tsx
+// ❌
+const [index, setIndex] = useState(0);
+useEffect(() => { setIndex(0); initWidths(); }, []);
+
+// ✅
+type Props = { initialIndex?: number };
+const index = initialIndex ?? 0; // same on server + client
+```

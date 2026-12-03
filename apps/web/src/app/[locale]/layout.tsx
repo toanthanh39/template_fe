@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 
 import { SiteHeader } from "@/components/site-header";
 import { env } from "@/env";
+import { appTemplate } from "@/template";
 import { routing } from "@/i18n/routing";
 import { AppProviders } from "../providers";
 import "../globals.css";
@@ -22,10 +23,10 @@ export const generateMetadata = async ({ params }: Pick<LocaleLayoutProps, "para
   return {
     metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
     ...buildMetadata({
-      title: "tl-template-fe",
-      description: "Frontend infra template",
+      title: appTemplate.title,
+      description: appTemplate.description,
       canonical: env.NEXT_PUBLIC_SITE_URL,
-      siteName: "tl-template-fe",
+      siteName: appTemplate.domain.siteName,
     }),
     other: { language: locale },
   };
